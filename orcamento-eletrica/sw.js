@@ -1,7 +1,6 @@
 // Cache para o app funcionar sem internet depois da primeira abertura.
-const CACHE = 'rxr-orc-v1';
-const ARQS = ['./', 'index.html', 'logo.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest',
-  'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js'];
+const CACHE = 'rxr-orc-v2';
+const ARQS = ['./', 'index.html', 'logo.png', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'jspdf.umd.min.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.all(ARQS.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));
 });

@@ -115,7 +115,7 @@ dialog .ft{position:sticky;bottom:0;background:var(--card);padding:10px 16px 14p
 </nav>
 <dialog id="dlg"></dialog>
 <input type="file" id="fileIn" hidden>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<script src="jspdf.umd.min.js"></script>
 <script>
 {
 // ---------- dados base ----------
@@ -529,7 +529,8 @@ async function logoUrl(){
   return logoData;
 }
 async function gerarPdf(o){
-  if(!window.jspdf){toast('Biblioteca de PDF não carregou. Verifique a internet e tente de novo.');return}
+  if(!window.jspdf){for(const u of ['jspdf.umd.min.js?r='+Date.now(),'https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js','https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js']){if(window.jspdf)break;await new Promise(r=>{const sc=document.createElement('script');sc.src=u;sc.onload=sc.onerror=r;document.head.appendChild(sc)})}}
+  if(!window.jspdf){toast('Não foi possível carregar o gerador de PDF. Feche e abra o app de novo.');return}
   const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4'});
   const c=S.cfg,cl=S.clientes.find(x=>x.id===o.cliente)||{},t=totais(o);
   const NAVY=[0,43,72],OR=[255,107,0],LB=[220,230,242],GR=[90,107,120];
